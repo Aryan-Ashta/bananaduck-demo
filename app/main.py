@@ -5,7 +5,7 @@ from fastapi import FastAPI
 
 from app.analytics import get_user_analytics
 from app.config import load_settings
-from app.prompts import build_prompt
+from app.prompts import build_prompt, estimate_tokens
 
 
 @asynccontextmanager
@@ -33,3 +33,9 @@ def user_analytics(user_id: str) -> dict:
 @app.post("/prompts/build")
 def prompt_build(messages: list[str]) -> dict:
     return {"prompt": build_prompt(messages)}
+
+
+@app.post("/prompts/estimate")
+def prompt_estimate(messages: list[str]) -> dict:
+    prompt = build_prompt(messages)
+    return {"tokens_estimated": estimate_tokens(prompt)}
