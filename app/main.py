@@ -26,8 +26,8 @@ def health() -> dict:
 
 
 @app.get("/users/{user_id}/analytics")
-def user_analytics(user_id: str) -> dict:
-    return get_user_analytics(user_id)
+async def user_analytics(user_id: str) -> dict:
+    return await get_user_analytics(user_id)
 
 
 @app.post("/prompts/build")
